@@ -5732,6 +5732,72 @@
           }
         }
       },
+      "patch": {
+        "summary": "Update Source",
+        "description": "Rename a source, or replace the text of a text source. File and URL sources keep the text read from the file or page: to change it, upload an updated file or refresh the URL source. Agents use the change from their next call.",
+        "operationId": "updateKnowledgeBaseSource",
+        "tags": [
+          "Knowledge Bases"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "minProperties": 1,
+                "properties": {
+                  "displayName": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256,
+                    "description": "New name for the source"
+                  },
+                  "content": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100000,
+                    "description": "New text. Text sources only"
+                  }
+                }
+              },
+              "example": {
+                "displayName": "Services and packages",
+                "content": "Haircut: $45\nColour: from $90"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Source updated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/KnowledgeSource"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "402": {
+            "$ref": "#/components/responses/BillingInactiveError"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundError"
+          }
+        }
+      },
       "delete": {
         "summary": "Delete Source",
         "description": "Remove a source from a knowledge base",
