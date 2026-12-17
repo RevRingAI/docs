@@ -379,7 +379,7 @@ When a call ends with status `FAILED`, its `errorMessage` (in the API, the dashb
 | `no response from the carrier` | Your carrier did not answer the call request. | Check your trunk's address and credentials. |
 | `the line disconnected before the call was answered` | The line dropped while ringing. | Retry. |
 | `concurrency_limit` | All of your plan's concurrent call slots were in use. | Queue calls (the default) or raise your concurrency. |
-| `billing_inactive` | Your plan is not active. | Update billing in the dashboard. |
+| `billing_inactive` | Your plan is not active, or your pay-as-you-go balance is empty. | Add funds or update billing in the dashboard (Billing). Turn on auto-recharge to keep calls running. |
 | `agent_unavailable` | The agent could not join the call. | Placing the call again usually works. If it repeats, contact support with the call ID. |
 | `flow_not_configured` / `flow_invalid` | The agent's conversation flow is missing or has an error. | Open the agent's flow and fix the highlighted node. |
 | `trunk_not_configured` | The agent's phone number has no outbound trunk set up. | Assign a trunk to the number on the Phone Numbers page. |
